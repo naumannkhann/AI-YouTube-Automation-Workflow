@@ -1,0 +1,157 @@
+{
+  "name": "Youtube Automation Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        -352
+      ],
+      "id": "cb351260-acef-4362-bd9d-6505a04a181f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4b830b93-cb1e-4067-bec2-60b69abe0ee7",
+              "name": "title",
+              "value": "Tiger and Deer",
+              "type": "string"
+            },
+            {
+              "id": "e02428d8-84c8-4b7f-b7d0-02288ad87538",
+              "name": "description",
+              "value": "This video shows how tiger is trying to catch the deer",
+              "type": "string"
+            },
+            {
+              "id": "3d6245b2-0eb7-4426-9884-69799cee8b26",
+              "name": "tags",
+              "value": "tiger,deer,jungle,animals",
+              "type": "string"
+            },
+            {
+              "id": "a0205dbb-8f26-4665-a391-f2a396189107",
+              "name": "privacyStatus",
+              "value": "public",
+              "type": "string"
+            },
+            {
+              "id": "9077a115-b1c5-4093-a223-a42796515032",
+              "name": "videoUrl",
+              "value": "https://pub-00a7a7b7100446699a80208624e653de.r2.dev/make_a_a_continuation_vid.mp4",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -496,
+        -352
+      ],
+      "id": "a913ee83-cb98-4250-8e13-383c1a731734",
+      "name": "Video Metadata Input"
+    },
+    {
+      "parameters": {
+        "url": "={{$json.videoUrl}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -288,
+        -352
+      ],
+      "id": "d5811a56-fcff-47c9-bdcd-ab69ef8465d3",
+      "name": "Download Video"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Video Metadata Input').item.json.title }}",
+        "regionCode": "PK",
+        "categoryId": "24",
+        "options": {
+          "description": "={{ $json.description }}",
+          "tags": "={{ $json.tags }}"
+        }
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        -352
+      ],
+      "id": "25faf906-d897-41bc-b1bb-27a917696972",
+      "name": "Upload a video",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "vW7PJKAUKikN9iGV",
+          "name": "YouTube account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Video Metadata Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Metadata Input": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Upload a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d3b05aa1-5725-4a42-afc7-541d308db470",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f9ca05499a65d18ad1bb67bd915d3e37f826b13f50755ca37c97d448d967f525"
+  },
+  "id": "rxExKQEbY8VGHb53",
+  "tags": []
+}
